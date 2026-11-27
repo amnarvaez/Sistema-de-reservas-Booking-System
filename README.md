@@ -1,6 +1,6 @@
 # Sistema Integral de Gestión de Clientes, Servicios y Reservas — Software FJ
 
-Proyecto del **Ejercicio 1** del curso *Programación (213023)* — UNAD, Ingeniería de Sistemas.
+Proyecto del **Ejercicio 1** del curso *Programación (213023)* —  Ingeniería Multimedia.
 
 Sistema orientado a objetos en Python, **sin base de datos**, que gestiona clientes, servicios
 (reservas de salas, alquiler de equipos y asesorías especializadas) y reservas. Toda la
@@ -11,8 +11,8 @@ información vive en objetos y listas; solo se usa un archivo para registrar eve
 
 ## Cómo ejecutarlo
 ```bash
-git clone https://github.com/<usuario>/<repositorio>.git
-cd <repositorio>
+git clone https://github.com/amnarvaez/Sistema-de-reservas-Booking-System.git
+cd Sistema-de-reservas-Booking-System
 ```
 
 ### Opción 1: interfaz gráfica
@@ -28,7 +28,7 @@ Se abre una ventana con cuatro pestañas:
 Si un dato es inválido aparece un aviso con el error y la aplicación sigue funcionando.
 El botón **Ejecutar simulación (16 operaciones)** corre la demostración completa dentro de la ventana.
 
-![Interfaz gráfica](docs/interfaz_reservas.png)
+![Interfaz gráfica](interfaz_reservas.png)
 
 > En Linux, si falta Tkinter: `sudo apt install python3-tk`. En Windows y macOS ya viene con Python.
 
@@ -53,7 +53,7 @@ En ambos casos el detalle queda en `logs/software_fj.log`.
 │   ├── sistema.py           # SistemaSoftwareFJ: listas internas y orquestación
 │   ├── excepciones.py       # Jerarquía de excepciones personalizadas
 │   └── registro.py          # Configuración del archivo de logs
-└── logs/                    # Aquí se genera software_fj.log
+└── logs/                    # Se crea al ejecutar y guarda software_fj.log
 ```
 
 ## Cómo cumple cada requisito
@@ -72,15 +72,10 @@ En ambos casos el detalle queda en `logs/software_fj.log`.
 | Archivo de logs | `logs/software_fj.log` (INFO, ERROR, CRITICAL, DEBUG) |
 | ≥ 10 operaciones | 16 operaciones en `main.py` (también desde el botón de la interfaz) |
 
-## Equipo
-| Integrante | Usuario GitHub | Aporte |
-|---|---|---|
-| Ana Carolina | | |
-| | | |
-| | | |
-| | | |
-| | | |
+## Autora
+Angélica Narváez — desarrollo individual.
 
 ## Colaborar
-Lee [CONTRIBUTING.md](CONTRIBUTING.md): cada integrante trabaja en su propia rama y sube sus
-cambios con un Pull Request hacia `main`.
+¡Las contribuciones son bienvenidas! Lee [CONTRIBUTING.md](CONTRIBUTING.md): haz un fork,
+crea una rama para tu cambio y envía un Pull Request hacia `main`. También puedes reportar
+errores o ideas en **Issues**.
