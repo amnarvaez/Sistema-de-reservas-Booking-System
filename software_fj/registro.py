@@ -1,37 +1,60 @@
-"""Registro de eventos y errores en archivo de logs."""
+"""Clase abstracta base para todas las entidades del sistema."""
 
-import logging
-import os
+# ABC: clase base que permite crear clases abstractas (no se pueden instanciar).
+# abstractmethod: decorador que obliga a las subclases a implementar un método.
+from abc import ABC, abstractmethod
+# datetime: se usa para guardar la fecha y hora en que se crea cada entidad.
+from datetime import datetime
+# defaultdict: diccionario que crea un valor por defecto cuando la clave no existe.
+from collections import defaultdict
+# itertools.count: generador de números consecutivos (1, 2, 3, ...).
+import itertools
 
-RUTA_LOGS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "logs")
-ARCHIVO_LOG = os.path.join(RUTA_LOGS, "software_fj.log")
 
+# EntidadBase hereda de ABC, por lo tanto es ABSTRACTA: sirve de "molde"
+# común para Cliente, Servicio y Reserva (principio de ABSTRACCIÓN y HERENCIA).
+class EntidadBase(ABC):
+    """Entidad general del sistema: tiene un identificador único y fecha de creación."""
 
-def obtener_logger(nombre="software_fj"):
-    """Devuelve un logger que escribe en ``logs/software_fj.log`` y en consola.
+    # Atributo de CLASE (compartido por todas las instancias): un contador
+    # independiente por cada prefijo ("CLI", "SRV", "RES"). Así los clientes
+    # se numeran CLI-0001, CLI-0002... y los servicios SRV-0001, SRV-0002...
+    _contadores = defaultdict(lambda: itertools.count(1))  # uno por prefijo
 
-    Si la carpeta de logs no se puede crear, el sistema sigue funcionando
-    solo con salida por consola (la aplicación nunca se detiene por el log).
-    """
-    logger = logging.getLogger(nombre)
-    if logger.handlers:
-        return logger
-    logger.setLevel(logging.DEBUG)
-    formato = logging.Formatter(
-        "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s", "%Y-%m-%d %H:%M:%S"
-    )
-    try:
-        os.makedirs(RUTA_LOGS, exist_ok=True)
-        archivo = logging.FileHandler(ARCHIVO_LOG, encoding="utf-8")
-    except OSError as error:
-        print(f"Aviso: no se pudo abrir el archivo de logs ({error}). Solo consola.")
-    else:
-        archivo.setFormatter(formato)
-        archivo.setLevel(logging.DEBUG)
-        logger.addHandler(archivo)
-    finally:
-        consola = logging.StreamHandler()
-        consola.setFormatter(logging.Formatter("%(levelname)-8s %(message)s"))
-        consola.setLevel(logging.INFO)
-        logger.addHandler(consola)
-    return logger
+    # Constructor: recibe el prefijo que identifica el tipo de entidad.
+    def __init__(self, prefijo):
+        # Se arma el id con el prefijo y el siguiente número del contador,
+        # con 4 dígitos rellenos con ceros (ej. "CLI-0001").
+        # El doble guion bajo (__id) hace el atributo PRIVADO (encapsulación).
+        self.__id = f"{prefijo}-{next(EntidadBase._contadores[prefijo]):04d}"
+        # Se guarda la fecha y hora exactas de creación del objeto.
+        self.__fecha_creacion = datetime.now()
+
+    # @property permite leer el id como si fuera un atributo (entidad.id),
+    # pero sin poder modificarlo desde fuera (solo lectura).
+    @property
+    def id(self):
+        # Devuelve el identificador privado.
+        return self.__id
+
+    # Propiedad de solo lectura para la fecha de creación.
+    @property
+    def fecha_creacion(self):
+        # Devuelve la fecha privada.
+        return self.__fecha_creacion
+
+    # Método abstracto: cada subclase DEBE escribir su propia versión
+    # (POLIMORFISMO: cada entidad se describe de forma distinta).
+    @abstractmethod
+    def describir(self):
+        """Devuelve una descripción legible de la entidad."""
+
+    # Método abstracto: cada subclase define cómo se valida a sí misma.
+    @abstractmethod
+    def validar(self):
+        """Valida el estado interno de la entidad; lanza excepción si es inválido."""
+
+    # __str__ se ejecuta al hacer print(objeto) o str(objeto).
+    def __str__(self):
+        # Reutiliza describir(), que cada subclase implementa a su manera.
+        return self.describir()
