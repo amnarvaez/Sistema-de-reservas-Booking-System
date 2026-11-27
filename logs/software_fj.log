@@ -1,0 +1,2 @@
+2026-11-27 12:58:12 | ERROR    | software_fj | Registro de cliente fallido: [ERR_VALIDACION] Correo inválido: 'ana@correo.co,'
+2026-11-27 12:58:46 | INFO     | software_fj | Cliente registrado: Cliente CLI-0002: Ana Gómez (doc. ******3456, ana@correo.co)
