@@ -1,52 +1,31 @@
 # Cómo colaborar
 
-Este repositorio es del equipo de 5 integrantes. Para no pisarnos el trabajo seguimos este flujo:
+¡Las contribuciones son bienvenidas! Cualquier persona puede proponer mejoras a este proyecto.
 
-## 1. Clonar (solo la primera vez)
+## 1. Haz un fork y clónalo
+Pulsa **Fork** arriba a la derecha y luego:
 ```bash
-git clone https://github.com/<usuario>/<repositorio>.git
-cd <repositorio>
+git clone https://github.com/<tu-usuario>/Sistema-de-reservas-Booking-System.git
+cd Sistema-de-reservas-Booking-System
 ```
 
-## 2. Crear una rama para tu cambio
-Nunca trabajes directo sobre `main`.
+## 2. Crea una rama para tu cambio
 ```bash
-git checkout main
-git pull origin main
-git checkout -b feature/<tu-nombre>-<cambio>
-# ejemplo: feature/laura-servicio-asesoria
+git checkout -b mejora/<descripcion-corta>
 ```
 
-## 3. Hacer cambios y guardarlos
+## 3. Haz tus cambios y súbelos
 ```bash
 git add .
 git commit -m "Agrega validación de duración en Reserva"
-git push -u origin feature/<tu-nombre>-<cambio>
+git push -u origin mejora/<descripcion-corta>
 ```
 
-## 4. Abrir un Pull Request
-En GitHub aparecerá el botón **Compare & pull request**. Describe qué cambiaste y pide revisión a un compañero. Cuando lo aprueben, se hace **Merge** a `main`.
+## 4. Abre un Pull Request
+En GitHub pulsa **Compare & pull request** y describe qué cambiaste. Revisaré tu propuesta antes de integrarla.
 
-## 5. Mantener tu rama actualizada
-```bash
-git checkout main
-git pull origin main
-git checkout feature/<tu-rama>
-git merge main
-```
-
-## Reglas del equipo
-- Un cambio por rama y por Pull Request.
-- Ejecuta `python main.py` y `python interfaz.py` antes de subir y verifica que no se detienen.
+## Reglas
+- Ejecuta `python main.py` y `python interfaz.py` antes de enviar y verifica que no se detengan.
 - Escribe docstrings en español en clases y métodos nuevos.
 - Todo error nuevo debe usar una excepción personalizada y quedar registrado en el log.
-- Mensajes de commit claros, en presente: "Agrega…", "Corrige…", "Documenta…".
-
-## Sugerencia de reparto
-| Integrante | Responsabilidad |
-|---|---|
-| 1 | Clase abstracta base y `Cliente` |
-| 2 | `Servicio` y servicios especializados |
-| 3 | `Reserva` (confirmar, cancelar, procesar) |
-| 4 | Excepciones personalizadas y logs |
-| 5 | Simulación de operaciones (`main.py`) y documentación |
+- También puedes reportar errores o ideas en **Issues**.
